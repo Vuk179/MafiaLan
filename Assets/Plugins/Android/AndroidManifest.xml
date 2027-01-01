@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Custom main manifest for Mafia LAN.
+  Adds the Wi-Fi / network permissions needed for automatic LAN room discovery
+  (UDP broadcast on port 47801) on top of Unity's default entry point.
+
+  IMPORTANT: Unity 6 projects use the GameActivity entry point by default
+  (Player Settings > Android > Application Entry Point = GameActivity), so this
+  manifest must declare com.unity3d.player.UnityPlayerGameActivity with the
+  @style/BaseUnityGameActivityTheme theme and the "game" native library.
+  Declaring UnityPlayerActivity here instead makes Unity disable it during the
+  manifest merge, and the installed app has no launcher icon at all.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <application>
+        <activity android:name="com.unity3d.player.UnityPlayerGameActivity"
+            android:theme="@style/BaseUnityGameActivityTheme"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="unityplayer.UnityActivity" android:value="true" />
+            <meta-data android:name="android.app.lib_name" android:value="game" />
+        </activity>
+    </application>
+</manifest>
